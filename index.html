@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elhaq Elfida — Short Ad Video Editor</title>
+<meta name="description" content="Elhaq Elfida, video editor specializing in short-form ads for Reels, TikTok, and YouTube Shorts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090401;
+    --surface: #140b05;
+    --line: rgba(248, 245, 242, .1);
+    --text: #f8f5f2;
+    --muted: #a89f97;
+    --accent: #f26b1d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font: 400 16px/1.6 Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .logo { font-family: "Bricolage Grotesque", sans-serif; font-weight: 500; letter-spacing: -.03em; line-height: 1.05; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  /* nav */
+  nav { position: fixed; inset: 16px 0 auto; z-index: 10; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 10px 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: rgba(9, 4, 1, .6); backdrop-filter: blur(14px); }
+  .logo { font-size: 20px; font-weight: 600; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 14px; color: var(--muted); }
+  nav ul a:hover { color: var(--text); }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 500; transition: transform .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 30px rgba(242, 107, 29, .35); }
+  .btn-light { background: var(--text); color: var(--bg); }
+  .btn-ghost { border: 1px solid var(--line); }
+  .btn-ghost:hover { background: rgba(248, 245, 242, .06); }
+
+  /* hero */
+  .hero { position: relative; padding: 180px 0 100px; text-align: center; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; width: 900px; height: 900px; left: 50%; top: -520px; translate: -50%; background: radial-gradient(circle, rgba(242, 107, 29, .55), transparent 65%); filter: blur(40px); pointer-events: none; }
+  .hero > * { position: relative; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--muted); background: rgba(248, 245, 242, .03); }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 880px; margin: 24px auto 20px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { max-width: 640px; margin: 0 auto 36px; color: var(--muted); font-size: 17px; }
+
+  /* sections */
+  section { padding: 100px 0; }
+  section, #contact { scroll-margin-top: 90px; }
+  .head { max-width: 640px; margin-bottom: 56px; }
+  .eyebrow { color: var(--accent); font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; }
+  .head h2 { font-size: clamp(34px, 5vw, 54px); margin: 14px 0 16px; }
+  .head p { color: var(--muted); }
+  .center { text-align: center; margin-inline: auto; }
+  .center p { max-width: 640px; margin-inline: auto; }
+  .head.wide { max-width: 960px; }
+
+  /* what I do */
+  .platform { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 36px 28px; text-align: center; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(180deg, var(--surface), transparent 70%), radial-gradient(ellipse at 50% 110%, rgba(242, 107, 29, .25), transparent 60%); }
+  .platform h3 { font-size: 30px; }
+  .platform h3 span { color: var(--accent); }
+  .platform p { color: var(--muted); font-size: 15px; max-width: 260px; }
+  .icon { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 32px; background: linear-gradient(145deg, #2a160b, #0d0603); border: 1px solid rgba(242, 107, 29, .35); box-shadow: 0 20px 60px rgba(242, 107, 29, .25), inset 0 1px 0 rgba(255, 255, 255, .08); color: var(--accent); }
+  .icon svg { width: 56px; height: 56px; }
+
+  /* more content, less chaos */
+  .chaos { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; padding: 56px; border: 1px solid var(--line); border-radius: 32px; overflow: hidden; background: var(--surface); }
+  .chaos::before { content: ""; position: absolute; inset: 0 0 0 40%; background: repeating-linear-gradient(90deg, rgba(242, 107, 29, .14) 0 2px, transparent 2px 48px), radial-gradient(ellipse at 100% 20%, rgba(242, 107, 29, .5), transparent 60%); mask: linear-gradient(90deg, transparent, #000 50%); pointer-events: none; }
+  .chaos > * { position: relative; }
+  .chaos h2 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 20px; }
+  .chaos .lead { display: flex; flex-direction: column; align-items: flex-start; }
+  .chaos .lead p { color: var(--muted); max-width: 400px; margin-bottom: auto; padding-bottom: 40px; }
+  .mini { display: grid; gap: 16px; }
+  .mini div { padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: rgba(9, 4, 1, .55); backdrop-filter: blur(8px); }
+  .mini svg { width: 26px; height: 26px; color: var(--accent); }
+  .mini hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
+  .mini h3 { font-size: 22px; margin-bottom: 8px; }
+  .mini p { color: var(--muted); font-size: 15px; }
+
+  /* process */
+  .step { border: 1px solid var(--line); border-radius: 24px; padding: 16px 16px 28px; background: linear-gradient(180deg, var(--surface), transparent); }
+  .step h3 { font-size: 24px; margin: 24px 12px 8px; }
+  .step p { color: var(--muted); font-size: 15px; margin: 0 12px; }
+  .viz { position: relative; height: 220px; border-radius: 16px; background: #0d0603; border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; }
+  .viz.drop { border: 1px dashed rgba(248, 245, 242, .25); margin: 0; }
+  .upload { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 20px; background: rgba(242, 107, 29, .15); border: 1px solid var(--accent); color: var(--accent); }
+  .upload svg { width: 34px; height: 34px; }
+  .split { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .split > div { padding: 16px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  .split small { position: absolute; top: 12px; font-size: 12px; color: var(--muted); }
+  .split > div:last-child { border-left: 1px solid var(--accent); align-items: center; }
+  .split > div:last-child small { right: 12px; }
+  .bar { height: 6px; border-radius: 3px; background: rgba(248, 245, 242, .12); }
+  .chip { padding: 3px 10px; border-radius: 6px; font-size: 12px; background: var(--accent); color: #fff; }
+  .chips { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 6px; font-size: 11px; color: var(--muted); }
+  .chips span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .handle { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 13px; color: #fff; }
+  .live { display: flex; gap: 12px; }
+  .live figure { position: relative; width: 96px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .live img { width: 100%; height: 100%; object-fit: cover; }
+  .live figcaption { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: rgba(0, 0, 0, .65); }
+
+  /* services */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { padding: 32px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(180deg, var(--surface), transparent); }
+  .card .num { font-family: "Bricolage Grotesque", sans-serif; color: var(--accent); font-size: 15px; }
+  .card h3 { font-size: 24px; margin: 16px 0 10px; }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  /* curved reel ring: cards on the inside of a cylinder, viewer at the centre */
+  .curve { --r: clamp(380px, 58vw, 900px); --w: calc(var(--r) * .28); display: block; position: relative; height: calc(var(--w) * 16 / 9 * .82 + 40px); overflow: hidden; perspective: calc(var(--r) * 1.6); margin-top: -40px; }
+  .ring { position: absolute; inset: 0; transform-style: preserve-3d; animation: spin 60s linear infinite; }
+  .ring img { position: absolute; top: 50%; left: 50%; width: var(--w); aspect-ratio: 9 / 16; margin: calc(var(--w) * -8 / 9) 0 0 calc(var(--w) / -2); object-fit: cover; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); backface-visibility: hidden; transform: rotateY(var(--a)) translateZ(calc(var(--r) * -1)); }
+  @keyframes spin { to { transform: rotateY(360deg); } }
+
+  /* work */
+  .reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .reel { position: relative; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+  .reel button { all: unset; position: absolute; inset: 0; cursor: pointer; }
+  .reel button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 20px; }
+  .reel img, .reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .reel button::after { content: "▶"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 56px; height: 56px; padding-left: 4px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 18px; transition: scale .2s; }
+  .reel button:hover::after { scale: 1.1; }
+  .reel .meta { position: absolute; inset: auto 0 0; padding: 16px; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); pointer-events: none; }
+  .reel .meta b { display: block; font-size: 15px; font-weight: 500; }
+  .reel .meta small { color: var(--muted); font-size: 13px; }
+  .reel .tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); pointer-events: none; }
+  .filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+  .filters button { font: inherit; font-size: 14px; color: var(--muted); background: none; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  /* contact */
+  .contact { position: relative; padding: 80px 32px; border: 1px solid var(--line); border-radius: 32px; text-align: center; overflow: hidden; background: var(--surface); }
+  .contact::before { content: ""; position: absolute; inset: auto -20% -70% -20%; height: 100%; background: radial-gradient(ellipse, rgba(242, 107, 29, .45), transparent 65%); pointer-events: none; }
+  .contact > * { position: relative; }
+  .contact h2 { font-size: clamp(34px, 5.5vw, 60px); margin: 14px auto 18px; max-width: 720px; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 36px; }
+  .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; font-size: 14px; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 32px; }
+
+  @media (max-width: 720px) {
+    nav ul { display: none; }
+    section { padding: 72px 0; }
+    .hero { padding-top: 140px; }
+    .reels { grid-template-columns: repeat(2, 1fr); }
+    .chaos { grid-template-columns: 1fr; padding: 32px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+    .ring { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Elhaq<span>.</span>Elfida</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-light">Start a Project ↗</a>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero wrap">
+    <span class="pill">Video Editor · Short Ad Specialist</span>
+    <h1>Short ads that <em>stop the scroll</em> and start the sale</h1>
+    <p>I'm Elhaq Elfida. I turn raw footage into short-form ads with sharp hooks, captions, and pacing that keeps viewers watching.</p>
+    <a href="#work" class="btn btn-primary">See My Work</a>
+  </header>
+
+  <a href="#work" class="curve" aria-label="See my work"><div class="ring"></div></a>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head center wide">
+        <span class="eyebrow">Services</span>
+        <h2>From raw clips to ready-to-run ads</h2>
+        <p>For brands, agencies, and creators who need short ads that ship fast, stay consistent, and are built to convert.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>Product Ads</h3>
+          <p>15–60 second ads for Meta and TikTok, structured around hook, problem, solution, and CTA.</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>UGC & Promo Ads</h3>
+          <p>UGC footage, testimonials, and promo offers cut into ads that feel native and earn trust.</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Event & Catering Content</h3>
+          <p>Weddings, events, and food packages turned into short videos that sell the experience.</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>Captions, Sound & Color</h3>
+          <p>Animated captions, sound design, and color grading so every video looks and sounds premium.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="head center">
+        <span class="eyebrow">What I Do</span>
+        <h2>Short-form ads, built for every platform</h2>
+        <p>Whether you're a brand, an agency juggling clients, or a creator growing your audience, I give you the editing muscle to ship more ads, faster.</p>
+      </div>
+      <div class="grid">
+        <article class="platform">
+          <h3>YouTube <span>Shorts</span></h3>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 9v6l5-3z" fill="currentColor"/></svg></div>
+          <p>Hook-driven edits sized and paced for the Shorts feed.</p>
+        </article>
+        <article class="platform">
+          <h3>Instagram <span>Reels</span></h3>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8 3l3 5.5M14 3l3 5.5"/><path d="M10 12v5l4.5-2.5z" fill="currentColor"/></svg></div>
+          <p>Trend-aware edits with captions, pacing, and hooks built for Reels reach.</p>
+        </article>
+        <article class="platform">
+          <h3>TikTok <span>Videos</span></h3>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3v12.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M13 3c.5 2.8 2.5 4.6 5.5 5"/></svg></div>
+          <p>Fast-cut edits built around trending sounds, formats, and native behavior.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="chaos">
+        <div class="lead">
+          <h2>More content,<br>less chaos</h2>
+          <p>Hand off the editing. I deliver polished, platform-ready ads while you focus on running your business or serving your clients.</p>
+          <a href="#contact" class="btn btn-primary">Start a Project ↗</a>
+        </div>
+        <div class="mini">
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+            <hr>
+            <h3>Fast delivery</h3>
+            <p>Edited and delivered in 24–48 hours, every time.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+            <hr>
+            <h3>Built to convert</h3>
+            <p>Every edit is engineered for hooks, retention, and a clear call to action.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head center">
+        <span class="eyebrow">Work</span>
+        <h2>Selected work</h2>
+        <p>Short ads for products and brands, plus promo videos for catering and events.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter work">
+        <button aria-pressed="true" data-filter="all">All</button>
+        <button aria-pressed="false" data-filter="ad">Short Ads</button>
+        <button aria-pressed="false" data-filter="event">Catering & Event</button>
+      </div>
+      <div class="reels">
+        <div class="reel" data-cat="ad" data-id="1X7x491kUYoctc_mj3rdioHBjEZS4gDCN"><span class="tag">Short Ad</span><div class="meta"><b>Cardholder Pro</b><small>Product ad</small></div></div>
+        <div class="reel" data-cat="ad" data-id="1JF_j6YE9yDKsK_216X27Hnd36wdf_qef"><span class="tag">Short Ad</span><div class="meta"><b>Loop Earplugs</b><small>Product ad</small></div></div>
+        <div class="reel" data-cat="ad" data-id="1bzQpwI_uqmL-8kkoSqDfS4llP1Msc0Fa"><span class="tag">Short Ad</span><div class="meta"><b>NYK Nemesis Baldor AX4</b><small>Product ad</small></div></div>
+        <div class="reel" data-cat="ad" data-id="1JUINzah_JSuAlkFopUepYF7bno0Cjvb0"><span class="tag">Short Ad</span><div class="meta"><b>Pressplay Keyboard</b><small>Product ad</small></div></div>
+        <div class="reel" data-cat="ad" data-id="1OFNhS0t_lyWBeKAEepMNY9WG1hefM3RQ"><span class="tag">Short Ad</span><div class="meta"><b>ROKR Dream Gift</b><small>Product ad</small></div></div>
+        <div class="reel" data-cat="ad" data-id="1FYMJhu-UD6DEDhJHw69-Eo3JjfJOcyTm"><span class="tag">Short Ad</span><div class="meta"><b>Speedpaint Army Painter</b><small>Product ad</small></div></div>
+        <div class="reel" data-cat="event" data-id="1mzVTF2A0kEzc2Ryu7isg0ONtqcR0T393"><span class="tag">Event</span><div class="meta"><b>Sonia & Aw</b><small>Event highlight</small></div></div>
+        <div class="reel" data-cat="event" data-landscape data-id="1YbJovBF-qQeN6fdgH2VXYzJiwDmfyoZF"><span class="tag">Event</span><div class="meta"><b>Spiderman Hook</b><small>Event promo</small></div></div>
+        <div class="reel" data-cat="event" data-id="1Xk-WMyyz1gGA4Tdep5UVitBC92cTwBtH"><span class="tag">Catering</span><div class="meta"><b>Anggrek Package</b><small>Catering promo</small></div></div>
+        <div class="reel" data-cat="event" data-id="1C7y_hmYWHOZ9FvwBY67XCRiDrHHKFbWl"><span class="tag">Catering</span><div class="meta"><b>Value Package Promo</b><small>Catering promo</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="head center wide">
+        <span class="eyebrow">Process I Follow</span>
+        <h2>From raw clips to ready-to-post</h2>
+        <p>A simple three-step flow, so you always know where your video is.</p>
+      </div>
+      <div class="grid">
+        <article class="step">
+          <div class="viz drop"><span class="upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span></div>
+          <h3>Send your clips</h3>
+          <p>Share your footage, brief, and references. I review everything with the platform and goal in mind.</p>
+        </article>
+        <article class="step">
+          <div class="viz" aria-hidden="true">
+            <div class="split">
+              <div><small>Before</small><span class="bar" style="width:80%"></span><span class="bar" style="width:60%"></span><span class="bar" style="width:70%"></span></div>
+              <div><small>After</small><span class="chip">Hook added</span><span class="bar" style="width:70%;background:rgba(248,245,242,.5)"></span><span class="bar" style="width:50%"></span></div>
+            </div>
+            <span class="handle">↔</span>
+            <div class="chips"><span>Effects</span><span>Caption</span><span>Hook</span></div>
+          </div>
+          <h3>I craft your video</h3>
+          <p>I add scroll-stopping hooks, punchy captions, sound, and color to keep viewers watching to the end.</p>
+        </article>
+        <article class="step">
+          <div class="viz" aria-hidden="true">
+            <div class="live">
+              <figure><img src="https://drive.google.com/thumbnail?id=1X7x491kUYoctc_mj3rdioHBjEZS4gDCN&amp;sz=w300" alt="" referrerpolicy="no-referrer" loading="lazy"><figcaption>Reels</figcaption></figure>
+              <figure><img src="https://drive.google.com/thumbnail?id=1JUINzah_JSuAlkFopUepYF7bno0Cjvb0&amp;sz=w300" alt="" referrerpolicy="no-referrer" loading="lazy"><figcaption>TikTok</figcaption></figure>
+            </div>
+          </div>
+          <h3>Watch it go live</h3>
+          <p>You get platform-ready files, post them, and watch the ad do its job.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="contact" id="contact">
+        <span class="eyebrow">Contact</span>
+        <h2>Ready for ads that actually sell?</h2>
+        <p>Send me your brief and footage. I'll reply within 24 hours with hook ideas and a timeline.</p>
+        <a href="mailto:hello@elhaqelfida.com" class="btn btn-primary">hello@elhaqelfida.com</a>
+        <div class="links">
+          <a href="https://wa.me/6281234567890" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://instagram.com/elhaqelfida" class="btn btn-ghost" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://tiktok.com/@elhaqelfida" class="btn btn-ghost" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Elhaq Elfida</span>
+    <span>Short Ad Video Editor</span>
+  </div>
+</footer>
+
+<script>
+  // Curved ring under the hero reuses the Work thumbnails.
+  // Portrait clips only, repeated twice so the ring stays full with a gentle curve.
+  const portrait = [...document.querySelectorAll('.reel:not([data-landscape])')];
+  const ring = [...portrait, ...portrait];
+  document.querySelector('.ring').innerHTML = ring.map((r, i) =>
+    `<img src="https://drive.google.com/thumbnail?id=${r.dataset.id}&sz=w600" alt="" referrerpolicy="no-referrer" style="--a:${i * 360 / ring.length}deg">`
+  ).join('');
+
+  // Videos live on Google Drive: show a thumbnail, load the Drive player only on click.
+  document.querySelectorAll('.reel').forEach(reel => {
+    const id = reel.dataset.id;
+    const title = reel.querySelector('b').textContent;
+    const btn = document.createElement('button');
+    btn.setAttribute('aria-label', 'Play ' + title);
+    btn.innerHTML = `<img src="https://drive.google.com/thumbnail?id=${id}&sz=w600" alt="" referrerpolicy="no-referrer" loading="lazy">`;
+    btn.onclick = () => {
+      reel.innerHTML = `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${title}"></iframe>`;
+    };
+    reel.prepend(btn);
+  });
+
+  document.querySelectorAll('.filters button').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+      document.querySelectorAll('.reel').forEach(r => {
+        r.hidden = btn.dataset.filter !== 'all' && r.dataset.cat !== btn.dataset.filter;
+      });
+    };
+  });
+</script>
+
+</body>
+</html>
