@@ -38,7 +38,7 @@
   .btn-primary { position: relative; isolation: isolate; background: var(--accent); color: var(--bg); animation: pulse 2.4s ease-out infinite; }
   /* premium CTA: a light streak orbiting the edge + a soft pulse */
   @property --spin { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-  .btn-primary::before { content: ""; position: absolute; inset: -5px; z-index: -1; padding: 3px; border-radius: inherit; background: conic-gradient(from var(--spin), transparent 0 55%, rgba(45, 212, 191, .7) 75%, #fff 90%, transparent 100%); filter: drop-shadow(0 0 6px rgba(45, 212, 191, .9)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: orbit 2.8s linear infinite; pointer-events: none; }
+  .btn-primary::before { content: ""; position: absolute; inset: -3px; z-index: -1; padding: 1.5px; border-radius: inherit; background: conic-gradient(from var(--spin), transparent 0 82%, rgba(45, 212, 191, .7) 92%, #fff 98%, transparent 100%); filter: drop-shadow(0 0 4px rgba(45, 212, 191, .8)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: orbit 2.8s linear infinite; pointer-events: none; }
   @keyframes orbit { to { --spin: 360deg; } }
   @keyframes pulse {
     0% { box-shadow: 0 8px 30px rgba(45, 212, 191, .35), 0 0 0 0 rgba(45, 212, 191, .45); }
