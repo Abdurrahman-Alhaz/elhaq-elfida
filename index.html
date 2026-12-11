@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elhaq Elfida — Short Ad Video Editor</title>
-<meta name="description" content="Elhaq Elfida, video editor specializing in short-form ads for Reels, TikTok, and YouTube Shorts.">
+<title>Elhaq Elfida — Performance Video Editor for E-commerce</title>
+<meta name="description" content="Elhaq Elfida, performance video editor for e-commerce brands. Meta and TikTok ad edits built to test hooks, refresh winners, and lower CPA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -70,22 +70,20 @@
   .icon svg { width: 56px; height: 56px; }
 
   /* more content, less chaos */
-  .chaos { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; padding: 56px; border: 1px solid var(--line); border-radius: 32px; overflow: hidden; background: var(--surface); }
+  .chaos { position: relative; display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; padding: 56px; border: 1px solid var(--line); border-radius: 32px; overflow: hidden; background: var(--surface); }
   .chaos::before { content: ""; position: absolute; inset: 0 0 0 40%; background: repeating-linear-gradient(90deg, rgba(45, 212, 191, .14) 0 2px, transparent 2px 48px), radial-gradient(ellipse at 100% 20%, rgba(45, 212, 191, .5), transparent 60%); mask: linear-gradient(90deg, transparent, #000 50%); pointer-events: none; }
   .chaos > * { position: relative; }
   .chaos h2 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 20px; }
   .chaos .lead { display: flex; flex-direction: column; align-items: flex-start; }
   .chaos .lead p { color: var(--muted); max-width: 400px; margin-bottom: auto; padding-bottom: 40px; }
-  .mini { display: grid; gap: 16px; }
+  .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
   .mini div { padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: rgba(2, 11, 11, .55); backdrop-filter: blur(8px); }
-  .mini svg { width: 26px; height: 26px; color: var(--accent); }
-  .mini hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
-  .mini h3 { font-size: 22px; margin-bottom: 8px; }
+  .mini h3 { font-size: 19px; margin-bottom: 8px; color: var(--accent); }
   .mini p { color: var(--muted); font-size: 15px; }
 
   /* process */
   .step { border: 1px solid var(--line); border-radius: 24px; padding: 16px 16px 28px; background: linear-gradient(180deg, var(--surface), transparent); }
-  .step h3 { font-size: 24px; margin: 24px 12px 8px; }
+  .step h3 { font-size: 21px; margin: 24px 12px 8px; }
   .step p { color: var(--muted); font-size: 15px; margin: 0 12px; }
   .viz { position: relative; height: 220px; border-radius: 16px; background: #041012; border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; }
   .viz.drop { border: 1px dashed rgba(242, 248, 247, .25); margin: 0; }
@@ -97,14 +95,21 @@
   .split > div:last-child { border-left: 1px solid var(--accent); align-items: center; }
   .split > div:last-child small { right: 12px; }
   .bar { height: 6px; border-radius: 3px; background: rgba(242, 248, 247, .12); }
-  .chip { padding: 3px 10px; border-radius: 6px; font-size: 12px; background: var(--accent); color: var(--bg); font-weight: 500; }
+  .chip { white-space: nowrap; padding: 3px 10px; border-radius: 6px; font-size: 12px; background: var(--accent); color: var(--bg); font-weight: 500; }
   .chips { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 6px; font-size: 11px; color: var(--muted); }
   .chips span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; }
   .handle { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 13px; color: var(--bg); }
-  .live { display: flex; gap: 12px; }
-  .live figure { position: relative; width: 96px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-  .live img { width: 100%; height: 100%; object-fit: cover; }
-  .live figcaption { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; background: rgba(0, 0, 0, .65); }
+  .steps { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .checks { list-style: none; display: grid; gap: 10px; font-size: 14px; }
+  .checks li::before { content: "✓"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 10px; border-radius: 6px; background: rgba(45, 212, 191, .15); color: var(--accent); font-size: 12px; }
+  .bars { display: flex; align-items: flex-end; gap: 14px; height: 150px; }
+  .bars span { position: relative; width: 34px; border-radius: 8px 8px 0 0; background: rgba(242, 248, 247, .14); }
+  .bars span.win { background: var(--accent); }
+  .bars b { position: absolute; bottom: -22px; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .bars .win::after { content: "Winner"; position: absolute; top: -26px; left: 50%; translate: -50%; padding: 2px 8px; border-radius: 6px; font-size: 11px; background: var(--accent); color: var(--bg); }
+  .tests-title { font-size: 22px; text-align: center; margin: 56px 0 20px; }
+  .tests { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 880px; margin: 0 auto; }
+  .tests li { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); background: var(--surface); }
 
   /* services */
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -180,6 +185,8 @@
     .reel .tag { top: 8px; left: 8px; padding: 3px 8px; }
     .reel .expand { top: 6px; right: 6px; width: 30px; height: 30px; }
     .chaos { grid-template-columns: 1fr; padding: 32px 22px; gap: 24px; }
+    .mini { grid-template-columns: 1fr; }
+    .tests li { font-size: 13px; padding: 7px 13px; }
     .chaos .lead p { padding-bottom: 28px; }
     .contact { padding: 56px 20px; border-radius: 24px; }
     footer .wrap { justify-content: center; text-align: center; }
@@ -207,9 +214,9 @@
 
 <main id="top">
   <header class="hero wrap">
-    <span class="pill">Video Editor · Short Ad Specialist</span>
+    <span class="pill">Performance Video Editor · E-commerce Ads</span>
     <h1>Short ads that <em>stop the scroll</em> and start the sale</h1>
-    <p>I'm Elhaq Elfida. I turn raw footage into short-form ads with sharp hooks, captions, and pacing that keeps viewers watching.</p>
+    <p>I'm Elhaq Elfida, a performance video editor for e-commerce brands. Meta and TikTok ad edits built to test hooks and lower CPA.</p>
   </header>
 
   <div class="curve"><div class="ring"></div></div>
@@ -219,29 +226,56 @@
     <div class="wrap">
       <div class="head center wide">
         <span class="eyebrow">Services</span>
-        <h2>From raw clips to ready-to-run ads</h2>
-        <p>For e-commerce brands, online stores, and agencies that need short ads that ship fast and are built to sell.</p>
+        <h2>One focus: ads that sell products</h2>
+        <p>I don't chase views. I edit paid social creative for e-commerce brands, built for Meta and TikTok testing.</p>
       </div>
       <div class="grid">
         <article class="card">
           <span class="num">01</span>
-          <h3>Product Showcase Ads</h3>
-          <p>Short ads that show your product's look, features, and benefits within the first few seconds.</p>
+          <h3>Paid Social Ad Edits</h3>
+          <p>Meta and TikTok ads with a hook-first structure and pacing built for cold traffic.</p>
         </article>
         <article class="card">
           <span class="num">02</span>
-          <h3>UGC & Testimonial Ads</h3>
-          <p>Creator and customer footage cut into native-feeling ads that build trust and drive clicks.</p>
+          <h3>UGC-Style Ads</h3>
+          <p>Creator footage turned into ads that read as content, not as ads.</p>
         </article>
         <article class="card">
           <span class="num">03</span>
-          <h3>Promo & Campaign Videos</h3>
-          <p>Flash sales, bundles, and seasonal campaigns for TikTok Shop, Shopee, and Meta Ads.</p>
+          <h3>Product Demo & Promo Cuts</h3>
+          <p>Product demos, unboxings, and promo offers for TikTok Shop, Shopee, and Meta.</p>
         </article>
         <article class="card">
           <span class="num">04</span>
-          <h3>Ad Creative Variations</h3>
-          <p>Multiple hooks and cuts from one shoot, ready to A/B test and find your winning ad.</p>
+          <h3>Creative Refreshes & Hook Variants</h3>
+          <p>New hooks, angles, and cuts from your winning ads, without another shoot.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fit">
+    <div class="wrap">
+      <div class="head center wide">
+        <span class="eyebrow">Who It's For</span>
+        <h2>Built for teams that test creative</h2>
+        <p>Brands and agencies that already run paid social and want a steady flow of ads to test.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="num">E-commerce</span>
+          <h3>Online brands</h3>
+          <p>Product ads, UGC edits, before/after structures, testimonial ads, and creative refreshes for Meta and TikTok testing.</p>
+        </article>
+        <article class="card">
+          <span class="num">Marketplace</span>
+          <h3>Marketplace sellers</h3>
+          <p>Short product videos and promo cuts for TikTok Shop and Shopee listings, flash sales, and campaigns.</p>
+        </article>
+        <article class="card">
+          <span class="num">Agencies</span>
+          <h3>Agencies & media buyers</h3>
+          <p>Fast variants, clean exports, and async communication, so you ship more creative without adding headcount.</p>
         </article>
       </div>
     </div>
@@ -249,10 +283,10 @@
 
   <section id="what">
     <div class="wrap">
-      <div class="head center">
+      <div class="head center wide">
         <span class="eyebrow">What I Do</span>
         <h2>Short-form ads, built for every platform</h2>
-        <p>Whether you're a brand, an agency juggling clients, or a creator growing your audience, I give you the editing muscle to ship more ads, faster.</p>
+        <p>Whether you sell on your own store, on a marketplace, or run ads for clients, I give you the editing muscle to ship more ads, faster.</p>
       </div>
       <div class="grid">
         <article class="platform">
@@ -274,26 +308,63 @@
     </div>
   </section>
 
+  <section id="method">
+    <div class="wrap">
+      <div class="head center wide">
+        <span class="eyebrow">Method</span>
+        <h2>How I improve an ad</h2>
+        <p>Three things I look at first on every edit.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="num">/ 01</span>
+          <h3>Hook</h3>
+          <p>Make the first 3 seconds clear enough to stop the scroll and show the product fast.</p>
+        </article>
+        <article class="card">
+          <span class="num">/ 02</span>
+          <h3>Pacing</h3>
+          <p>Cut slow setup, dead air, and anything that delays the offer.</p>
+        </article>
+        <article class="card">
+          <span class="num">/ 03</span>
+          <h3>CTA & offer clarity</h3>
+          <p>Make the price, promo, or next step obvious before the ad ends.</p>
+        </article>
+      </div>
+      <h3 class="tests-title">What we can test next</h3>
+      <ul class="tests">
+        <li>Offer-first hook</li><li>Problem/solution hook</li><li>Creator intro</li><li>Testimonial opening</li>
+        <li>Product proof opening</li><li>Unboxing opening</li><li>Before/after structure</li><li>New first 3 seconds</li>
+        <li>Faster CTA</li><li>Shorter 15s cut</li><li>Longer 30–45s proof cut</li><li>Static-to-video motion</li>
+      </ul>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <div class="chaos">
         <div class="lead">
           <h2>More content,<br>less chaos</h2>
-          <p>Hand off the editing. I deliver polished, platform-ready ads while you focus on running your business or serving your clients.</p>
+          <p>Hand off the editing. Files land ready to launch, delivered in 24–48 hours, structured and labelled so they're easy to read against your ad account data.</p>
           <a href="#contact" class="btn btn-primary">Start a Project ↗</a>
         </div>
         <div class="mini">
           <div>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
-            <hr>
-            <h3>Fast delivery</h3>
-            <p>Edited and delivered in 24–48 hours, every time.</p>
+            <h3>Clean tests</h3>
+            <p>Each concept is built so hooks, CTAs, and versions can be compared, not guessed.</p>
           </div>
           <div>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
-            <hr>
-            <h3>Built to convert</h3>
-            <p>Every edit is engineered for hooks, retention, and a clear call to action.</p>
+            <h3>Platform-ready files</h3>
+            <p>9:16, 4:5, and 1:1 with captions, safe margins, and clear file names.</p>
+          </div>
+          <div>
+            <h3>Variant logic</h3>
+            <p>Every variant tests one thing: a different opening, proof point, pacing, or CTA.</p>
+          </div>
+          <div>
+            <h3>Performance notes</h3>
+            <p>Short notes on the hook, pacing, CTA, and what I would test next.</p>
           </div>
         </div>
       </div>
@@ -331,14 +402,21 @@
     <div class="wrap">
       <div class="head center wide">
         <span class="eyebrow">Process I Follow</span>
-        <h2>From raw clips to ready-to-post</h2>
-        <p>A simple three-step flow, so you always know where your video is.</p>
+        <h2>Four steps, no middlemen</h2>
+        <p>A direct workflow from brief to delivery, built for brands shipping a steady volume of ads.</p>
       </div>
-      <div class="grid">
+      <div class="grid steps">
         <article class="step">
           <div class="viz drop"><span class="upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span></div>
-          <h3>Send your clips</h3>
-          <p>Share your footage, brief, and references. I review everything with the platform and goal in mind.</p>
+          <h3>Send your current ads</h3>
+          <p>Share your best and worst performing ads, your offer, audience, and any footage you already have.</p>
+        </article>
+        <article class="step">
+          <div class="viz" aria-hidden="true">
+            <ul class="checks"><li>Hook</li><li>Pacing</li><li>CTA</li><li>Offer clarity</li><li>Competitor ads</li></ul>
+          </div>
+          <h3>I map the angles</h3>
+          <p>I review the hook, pacing, CTA, offer clarity, and what your competitors are running.</p>
         </article>
         <article class="step">
           <div class="viz" aria-hidden="true">
@@ -347,20 +425,19 @@
               <div><small>After</small><span class="chip">Hook added</span><span class="bar" style="width:70%;background:rgba(242,248,247,.5)"></span><span class="bar" style="width:50%"></span></div>
             </div>
             <span class="handle">↔</span>
-            <div class="chips"><span>Effects</span><span>Caption</span><span>Hook</span></div>
+            <div class="chips"><span>Hooks</span><span>Ratios</span><span>Captions</span></div>
           </div>
-          <h3>I craft your video</h3>
-          <p>I add scroll-stopping hooks, punchy captions, sound, and color to keep viewers watching to the end.</p>
+          <h3>I edit the concepts</h3>
+          <p>Ad concepts with hook variants, platform-ready ratios, captions, and clean exports.</p>
         </article>
         <article class="step">
           <div class="viz" aria-hidden="true">
-            <div class="live">
-              <figure><img src="videos/cardholder-pro.jpg" alt="" loading="lazy"><figcaption>Reels</figcaption></figure>
-              <figure><img src="videos/pressplay-keyboard.jpg" alt="" loading="lazy"><figcaption>TikTok</figcaption></figure>
+            <div class="bars">
+              <span style="height:45%"><b>A</b></span><span class="win" style="height:85%"><b>B</b></span><span style="height:60%"><b>C</b></span><span style="height:35%"><b>D</b></span>
             </div>
           </div>
-          <h3>Watch it go live</h3>
-          <p>You get platform-ready files, post them, and watch the ad do its job.</p>
+          <h3>Data decides what's next</h3>
+          <p>The next batch builds on what your Meta or TikTok results say worked, not on guesses.</p>
         </article>
       </div>
     </div>
@@ -371,7 +448,7 @@
       <div class="contact" id="contact">
         <span class="eyebrow">Contact</span>
         <h2>Ready for ads that actually sell?</h2>
-        <p>Send me your brief and footage. I'll reply within 24 hours with hook ideas and a timeline.</p>
+        <p>Send one live ad or your raw footage. I'll reply within 24 hours with hook ideas to test and a timeline.</p>
         <a href="mailto:hello@elhaqelfida.com" class="btn btn-primary">hello@elhaqelfida.com</a>
         <div class="links">
           <a href="https://wa.me/6281234567890" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
@@ -386,7 +463,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Elhaq Elfida</span>
-    <span>Short Ad Video Editor</span>
+    <span>Performance Video Editor for E-commerce</span>
   </div>
 </footer>
 
