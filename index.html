@@ -41,14 +41,14 @@
   .btn-ghost:hover { background: rgba(248, 245, 242, .06); }
 
   /* hero */
-  .hero { position: relative; padding: 180px 0 100px; text-align: center; overflow: hidden; }
+  .hero { position: relative; padding: 180px 0 48px; text-align: center; overflow: hidden; }
   .hero::before { content: ""; position: absolute; width: 900px; height: 900px; left: 50%; top: -520px; translate: -50%; background: radial-gradient(circle, rgba(242, 107, 29, .55), transparent 65%); filter: blur(40px); pointer-events: none; }
   .hero > * { position: relative; }
   .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--muted); background: rgba(248, 245, 242, .03); }
   .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
   .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 880px; margin: 24px auto 20px; }
   .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero p { max-width: 640px; margin: 0 auto 36px; color: var(--muted); font-size: 17px; }
+  .hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 17px; }
 
   /* sections */
   section { padding: 100px 0; }
@@ -115,18 +115,32 @@
 
   /* curved reel ring: cards on the inside of a cylinder, viewer at the centre */
   .curve { --r: clamp(380px, 58vw, 900px); --w: calc(var(--r) * .28); display: block; position: relative; height: calc(var(--w) * 16 / 9 * .82 + 40px); overflow: hidden; perspective: calc(var(--r) * 1.6); margin-top: -40px; }
-  .ring { position: absolute; inset: 0; transform-style: preserve-3d; animation: spin 60s linear infinite; }
-  .ring img { position: absolute; top: 50%; left: 50%; width: var(--w); aspect-ratio: 9 / 16; margin: calc(var(--w) * -8 / 9) 0 0 calc(var(--w) / -2); object-fit: cover; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); backface-visibility: hidden; transform: rotateY(var(--a)) translateZ(calc(var(--r) * -1)); }
+  .ring { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; animation: spin 60s linear infinite; }
+  .ring button { all: unset; pointer-events: auto; position: absolute; top: 50%; left: 50%; width: var(--w); aspect-ratio: 9 / 16; margin: calc(var(--w) * -8 / 9) 0 0 calc(var(--w) / -2); border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); cursor: pointer; backface-visibility: hidden; transform: rotateY(var(--a)) translateZ(calc(var(--r) * -1)); }
+  .ring button:focus-visible { outline: 2px solid var(--accent); }
+  .ring img { width: 100%; height: 100%; object-fit: cover; transition: scale .3s; }
+  .ring button:hover img { scale: 1.05; }
+  .curve:hover .ring, .curve:focus-within .ring { animation-play-state: paused; }
+  .after-curve { display: flex; justify-content: center; margin-top: 8px; }
   @keyframes spin { to { transform: rotateY(360deg); } }
 
   /* work */
   .reels { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
   .reel { position: relative; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-  .reel button { all: unset; position: absolute; inset: 0; cursor: pointer; }
-  .reel button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 20px; }
-  .reel img, .reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
-  .reel button::after { content: "▶"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 56px; height: 56px; padding-left: 4px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 18px; transition: scale .2s; }
-  .reel button:hover::after { scale: 1.1; }
+  .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  .reel .play { all: unset; position: absolute; inset: 0; cursor: pointer; }
+  .reel .play:focus-visible, .reel .expand:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .reel .play::after { content: "▶"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 56px; height: 56px; padding-left: 4px; box-sizing: border-box; border-radius: 50%; background: var(--accent); color: #fff; font-size: 18px; transition: scale .2s; }
+  .reel .play:hover::after { scale: 1.1; }
+  .reel .expand { position: absolute; top: 10px; right: 10px; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; cursor: pointer; backdrop-filter: blur(6px); }
+  .reel .expand svg { width: 16px; height: 16px; }
+  .reel.playing .play, .reel.playing .meta, .reel.playing .tag { display: none; }
+
+  /* popup player */
+  #player { margin: auto; padding: 0; border: 0; background: none; overflow: visible; }
+  #player::backdrop { background: rgba(9, 4, 1, .85); backdrop-filter: blur(6px); }
+  #player video { display: block; width: min(88vw, calc(min(78vh, 640px) * 9 / 16)); height: auto; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 20px; background: #000; }
+  #player .close { position: absolute; top: -14px; right: -14px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 22px; line-height: 1; cursor: pointer; }
   .reel .meta { position: absolute; inset: auto 0 0; padding: 16px; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); pointer-events: none; }
   .reel .meta b { display: block; font-size: 15px; font-weight: 500; }
   .reel .meta small { color: var(--muted); font-size: 13px; }
@@ -148,10 +162,27 @@
 
   @media (max-width: 720px) {
     nav ul { display: none; }
-    section { padding: 72px 0; }
-    .hero { padding-top: 140px; }
-    .reels { grid-template-columns: repeat(2, 1fr); }
-    .chaos { grid-template-columns: 1fr; padding: 32px 24px; }
+    .curve { --r: 540px; }
+    nav .wrap { padding: 8px 8px 8px 16px; }
+    nav .btn { padding: 9px 14px; font-size: 13px; }
+    section { padding: 64px 0; }
+    .hero { padding: 128px 0 32px; }
+    .hero p { font-size: 16px; }
+    .head { margin-bottom: 32px; }
+    .head h2 { font-size: 32px; }
+    .card, .platform { padding: 24px; }
+    .reels { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .reel { border-radius: 14px; }
+    .reel .play::after { width: 44px; height: 44px; font-size: 14px; }
+    .reel .meta { padding: 10px; }
+    .reel .meta b { font-size: 13px; }
+    .reel .meta small, .reel .tag { font-size: 11px; }
+    .reel .tag { top: 8px; left: 8px; padding: 3px 8px; }
+    .reel .expand { top: 6px; right: 6px; width: 30px; height: 30px; }
+    .chaos { grid-template-columns: 1fr; padding: 32px 22px; gap: 24px; }
+    .chaos .lead p { padding-bottom: 28px; }
+    .contact { padding: 56px 20px; border-radius: 24px; }
+    footer .wrap { justify-content: center; text-align: center; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -179,38 +210,38 @@
     <span class="pill">Video Editor · Short Ad Specialist</span>
     <h1>Short ads that <em>stop the scroll</em> and start the sale</h1>
     <p>I'm Elhaq Elfida. I turn raw footage into short-form ads with sharp hooks, captions, and pacing that keeps viewers watching.</p>
-    <a href="#work" class="btn btn-primary">See My Work</a>
   </header>
 
-  <a href="#work" class="curve" aria-label="See my work"><div class="ring"></div></a>
+  <div class="curve"><div class="ring"></div></div>
+  <div class="after-curve"><a href="#work" class="btn btn-primary">See All Videos</a></div>
 
   <section id="services">
     <div class="wrap">
       <div class="head center wide">
         <span class="eyebrow">Services</span>
         <h2>From raw clips to ready-to-run ads</h2>
-        <p>For brands, agencies, and creators who need short ads that ship fast, stay consistent, and are built to convert.</p>
+        <p>For e-commerce brands, online stores, and agencies that need short ads that ship fast and are built to sell.</p>
       </div>
       <div class="grid">
         <article class="card">
           <span class="num">01</span>
-          <h3>Product Ads</h3>
-          <p>15–60 second ads for Meta and TikTok, structured around hook, problem, solution, and CTA.</p>
+          <h3>Product Showcase Ads</h3>
+          <p>Short ads that show your product's look, features, and benefits within the first few seconds.</p>
         </article>
         <article class="card">
           <span class="num">02</span>
-          <h3>UGC & Promo Ads</h3>
-          <p>UGC footage, testimonials, and promo offers cut into ads that feel native and earn trust.</p>
+          <h3>UGC & Testimonial Ads</h3>
+          <p>Creator and customer footage cut into native-feeling ads that build trust and drive clicks.</p>
         </article>
         <article class="card">
           <span class="num">03</span>
-          <h3>Event & Catering Content</h3>
-          <p>Weddings, events, and food packages turned into short videos that sell the experience.</p>
+          <h3>Promo & Campaign Videos</h3>
+          <p>Flash sales, bundles, and seasonal campaigns for TikTok Shop, Shopee, and Meta Ads.</p>
         </article>
         <article class="card">
           <span class="num">04</span>
-          <h3>Captions, Sound & Color</h3>
-          <p>Animated captions, sound design, and color grading so every video looks and sounds premium.</p>
+          <h3>Ad Creative Variations</h3>
+          <p>Multiple hooks and cuts from one shoot, ready to A/B test and find your winning ad.</p>
         </article>
       </div>
     </div>
@@ -274,24 +305,24 @@
       <div class="head center">
         <span class="eyebrow">Work</span>
         <h2>Selected work</h2>
-        <p>Short ads for products and brands, plus promo videos for catering and events.</p>
+        <p>Short ads for e-commerce products and brand promos. Tap play to watch, or expand for a bigger view.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter work">
         <button aria-pressed="true" data-filter="all">All</button>
-        <button aria-pressed="false" data-filter="ad">Short Ads</button>
-        <button aria-pressed="false" data-filter="event">Catering & Event</button>
+        <button aria-pressed="false" data-filter="product">Product Ads</button>
+        <button aria-pressed="false" data-filter="promo">Promo Ads</button>
       </div>
       <div class="reels">
-        <div class="reel" data-cat="ad" data-id="1X7x491kUYoctc_mj3rdioHBjEZS4gDCN"><span class="tag">Short Ad</span><div class="meta"><b>Cardholder Pro</b><small>Product ad</small></div></div>
-        <div class="reel" data-cat="ad" data-id="1JF_j6YE9yDKsK_216X27Hnd36wdf_qef"><span class="tag">Short Ad</span><div class="meta"><b>Loop Earplugs</b><small>Product ad</small></div></div>
-        <div class="reel" data-cat="ad" data-id="1bzQpwI_uqmL-8kkoSqDfS4llP1Msc0Fa"><span class="tag">Short Ad</span><div class="meta"><b>NYK Nemesis Baldor AX4</b><small>Product ad</small></div></div>
-        <div class="reel" data-cat="ad" data-id="1JUINzah_JSuAlkFopUepYF7bno0Cjvb0"><span class="tag">Short Ad</span><div class="meta"><b>Pressplay Keyboard</b><small>Product ad</small></div></div>
-        <div class="reel" data-cat="ad" data-id="1OFNhS0t_lyWBeKAEepMNY9WG1hefM3RQ"><span class="tag">Short Ad</span><div class="meta"><b>ROKR Dream Gift</b><small>Product ad</small></div></div>
-        <div class="reel" data-cat="ad" data-id="1FYMJhu-UD6DEDhJHw69-Eo3JjfJOcyTm"><span class="tag">Short Ad</span><div class="meta"><b>Speedpaint Army Painter</b><small>Product ad</small></div></div>
-        <div class="reel" data-cat="event" data-id="1mzVTF2A0kEzc2Ryu7isg0ONtqcR0T393"><span class="tag">Event</span><div class="meta"><b>Sonia & Aw</b><small>Event highlight</small></div></div>
-        <div class="reel" data-cat="event" data-landscape data-id="1YbJovBF-qQeN6fdgH2VXYzJiwDmfyoZF"><span class="tag">Event</span><div class="meta"><b>Spiderman Hook</b><small>Event promo</small></div></div>
-        <div class="reel" data-cat="event" data-id="1Xk-WMyyz1gGA4Tdep5UVitBC92cTwBtH"><span class="tag">Catering</span><div class="meta"><b>Anggrek Package</b><small>Catering promo</small></div></div>
-        <div class="reel" data-cat="event" data-id="1C7y_hmYWHOZ9FvwBY67XCRiDrHHKFbWl"><span class="tag">Catering</span><div class="meta"><b>Value Package Promo</b><small>Catering promo</small></div></div>
+        <div class="reel" data-cat="product" data-src="cardholder-pro"><span class="tag">Product Ad</span><div class="meta"><b>Cardholder Pro</b><small>E-commerce ad</small></div></div>
+        <div class="reel" data-cat="product" data-src="loop-earplugs"><span class="tag">Product Ad</span><div class="meta"><b>Loop Earplugs</b><small>E-commerce ad</small></div></div>
+        <div class="reel" data-cat="product" data-src="nyk-nemesis"><span class="tag">Product Ad</span><div class="meta"><b>NYK Nemesis Baldor AX4</b><small>E-commerce ad</small></div></div>
+        <div class="reel" data-cat="product" data-src="pressplay-keyboard"><span class="tag">Product Ad</span><div class="meta"><b>Pressplay Keyboard</b><small>E-commerce ad</small></div></div>
+        <div class="reel" data-cat="product" data-src="rokr-dream-gift"><span class="tag">Product Ad</span><div class="meta"><b>ROKR Dream Gift</b><small>E-commerce ad</small></div></div>
+        <div class="reel" data-cat="product" data-src="speedpaint"><span class="tag">Product Ad</span><div class="meta"><b>Speedpaint Army Painter</b><small>E-commerce ad</small></div></div>
+        <div class="reel" data-cat="promo" data-src="sonia-aw"><span class="tag">Promo Ad</span><div class="meta"><b>Sonia & Aw</b><small>Brand promo</small></div></div>
+        <div class="reel" data-cat="promo" data-landscape data-src="spiderman-hook"><span class="tag">Promo Ad</span><div class="meta"><b>Spiderman Hook</b><small>Hook edit</small></div></div>
+        <div class="reel" data-cat="promo" data-src="paket-anggrek"><span class="tag">Promo Ad</span><div class="meta"><b>Anggrek Package</b><small>Bundle promo</small></div></div>
+        <div class="reel" data-cat="promo" data-src="paket-hemat"><span class="tag">Promo Ad</span><div class="meta"><b>Value Package Promo</b><small>Bundle promo</small></div></div>
       </div>
     </div>
   </section>
@@ -324,8 +355,8 @@
         <article class="step">
           <div class="viz" aria-hidden="true">
             <div class="live">
-              <figure><img src="https://drive.google.com/thumbnail?id=1X7x491kUYoctc_mj3rdioHBjEZS4gDCN&amp;sz=w300" alt="" referrerpolicy="no-referrer" loading="lazy"><figcaption>Reels</figcaption></figure>
-              <figure><img src="https://drive.google.com/thumbnail?id=1JUINzah_JSuAlkFopUepYF7bno0Cjvb0&amp;sz=w300" alt="" referrerpolicy="no-referrer" loading="lazy"><figcaption>TikTok</figcaption></figure>
+              <figure><img src="videos/cardholder-pro.jpg" alt="" loading="lazy"><figcaption>Reels</figcaption></figure>
+              <figure><img src="videos/pressplay-keyboard.jpg" alt="" loading="lazy"><figcaption>TikTok</figcaption></figure>
             </div>
           </div>
           <h3>Watch it go live</h3>
@@ -359,32 +390,75 @@
   </div>
 </footer>
 
-<script>
-  // Curved ring under the hero reuses the Work thumbnails.
-  // Portrait clips only, repeated twice so the ring stays full with a gentle curve.
-  const portrait = [...document.querySelectorAll('.reel:not([data-landscape])')];
-  const ring = [...portrait, ...portrait];
-  document.querySelector('.ring').innerHTML = ring.map((r, i) =>
-    `<img src="https://drive.google.com/thumbnail?id=${r.dataset.id}&sz=w600" alt="" referrerpolicy="no-referrer" style="--a:${i * 360 / ring.length}deg">`
-  ).join('');
+<dialog id="player" aria-label="Video player">
+  <video controls playsinline></video>
+  <button class="close" aria-label="Close video" autofocus>×</button>
+</dialog>
 
-  // Videos live on Google Drive: show a thumbnail, load the Drive player only on click.
-  document.querySelectorAll('.reel').forEach(reel => {
-    const id = reel.dataset.id;
+<script>
+  const file = (slug, ext) => `videos/${slug}.${ext}`;
+  const reels = [...document.querySelectorAll('.reel')];
+  const dialog = document.getElementById('player');
+  const big = dialog.querySelector('video');
+
+  // Only one video plays at a time, anywhere on the page.
+  document.addEventListener('play', e => {
+    document.querySelectorAll('video').forEach(v => v !== e.target && v.pause());
+  }, true);
+
+  function openPopup(slug, time = 0) {
+    big.poster = file(slug, 'jpg');
+    big.src = file(slug, 'mp4');
+    big.currentTime = time;
+    dialog.showModal();
+    big.play();
+  }
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => big.pause());
+
+  // Work grid: play in place, expand to popup.
+  reels.forEach(reel => {
+    const slug = reel.dataset.src;
     const title = reel.querySelector('b').textContent;
-    const btn = document.createElement('button');
-    btn.setAttribute('aria-label', 'Play ' + title);
-    btn.innerHTML = `<img src="https://drive.google.com/thumbnail?id=${id}&sz=w600" alt="" referrerpolicy="no-referrer" loading="lazy">`;
-    btn.onclick = () => {
-      reel.innerHTML = `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${title}"></iframe>`;
-    };
-    reel.prepend(btn);
+    const video = document.createElement('video');
+    video.poster = file(slug, 'jpg');
+    video.src = file(slug, 'mp4');
+    video.preload = 'none';
+    video.playsInline = true;
+
+    const play = document.createElement('button');
+    play.className = 'play';
+    play.setAttribute('aria-label', 'Play ' + title);
+    play.onclick = () => { reel.classList.add('playing'); video.controls = true; video.play(); };
+
+    const expand = document.createElement('button');
+    expand.className = 'expand';
+    expand.setAttribute('aria-label', 'Open ' + title + ' in popup');
+    expand.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+    expand.onclick = () => openPopup(slug, video.currentTime);
+
+    reel.prepend(video, play);
+    reel.append(expand);
   });
+
+  // Curved ring: portrait clips repeated twice; click opens the popup.
+  const portrait = reels.filter(r => !r.hasAttribute('data-landscape'));
+  const ringItems = [...portrait, ...portrait];
+  const ring = document.querySelector('.ring');
+  ring.innerHTML = ringItems.map((r, i) => {
+    const dup = i >= portrait.length ? ' tabindex="-1" aria-hidden="true"' : '';
+    return `<button data-src="${r.dataset.src}" aria-label="Play ${r.querySelector('b').textContent}" style="--a:${i * 360 / ringItems.length}deg"${dup}><img src="${file(r.dataset.src, 'jpg')}" alt=""></button>`;
+  }).join('');
+  ring.onclick = e => {
+    const b = e.target.closest('button');
+    if (b) openPopup(b.dataset.src);
+  };
 
   document.querySelectorAll('.filters button').forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b === btn));
-      document.querySelectorAll('.reel').forEach(r => {
+      reels.forEach(r => {
         r.hidden = btn.dataset.filter !== 'all' && r.dataset.cat !== btn.dataset.filter;
       });
     };
