@@ -35,7 +35,15 @@
 
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 500; transition: transform .2s, background .2s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn-primary { background: var(--accent); color: var(--bg); box-shadow: 0 8px 30px rgba(45, 212, 191, .35); }
+  .btn-primary { position: relative; isolation: isolate; background: var(--accent); color: var(--bg); animation: pulse 2.4s ease-out infinite; }
+  /* premium CTA: a light streak orbiting the edge + a soft pulse */
+  @property --spin { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  .btn-primary::before { content: ""; position: absolute; inset: -5px; z-index: -1; padding: 3px; border-radius: inherit; background: conic-gradient(from var(--spin), transparent 0 55%, rgba(45, 212, 191, .7) 75%, #fff 90%, transparent 100%); filter: drop-shadow(0 0 6px rgba(45, 212, 191, .9)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: orbit 2.8s linear infinite; pointer-events: none; }
+  @keyframes orbit { to { --spin: 360deg; } }
+  @keyframes pulse {
+    0% { box-shadow: 0 8px 30px rgba(45, 212, 191, .35), 0 0 0 0 rgba(45, 212, 191, .45); }
+    70%, 100% { box-shadow: 0 8px 30px rgba(45, 212, 191, .35), 0 0 0 14px rgba(45, 212, 191, 0); }
+  }
   .btn-light { background: var(--text); color: var(--bg); }
   .btn-ghost { border: 1px solid var(--line); }
   .btn-ghost:hover { background: rgba(242, 248, 247, .06); }
@@ -160,7 +168,6 @@
   .contact > * { position: relative; }
   .contact h2 { font-size: clamp(34px, 5.5vw, 60px); margin: 14px auto 18px; max-width: 720px; }
   .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 36px; }
-  .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; font-size: 14px; }
 
   footer { padding: 40px 0; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 32px; }
@@ -194,6 +201,8 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .btn { transition: none; }
+    .btn-primary, .btn-primary::before { animation: none; }
+    .btn-primary { box-shadow: 0 8px 30px rgba(45, 212, 191, .35); }
     .ring { animation: none; }
   }
 </style>
@@ -450,11 +459,6 @@
         <h2>Ready for ads that actually sell?</h2>
         <p>Send one live ad or your raw footage. I'll reply within 24 hours with hook ideas to test and a timeline.</p>
         <a href="mailto:hello@elhaqelfida.com" class="btn btn-primary">hello@elhaqelfida.com</a>
-        <div class="links">
-          <a href="https://wa.me/6281234567890" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://instagram.com/elhaqelfida" class="btn btn-ghost" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://tiktok.com/@elhaqelfida" class="btn btn-ghost" target="_blank" rel="noopener">TikTok</a>
-        </div>
       </div>
     </div>
   </section>
